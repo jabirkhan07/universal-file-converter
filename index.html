@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal File Converter & Compressor</title>
+  <link rel="stylesheet" href="style.css?v=7" />
+
+  <!-- Core Libraries via CDN (internet required on first load) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+
+  <script src="script.js?v=7" defer></script>
+</head>
+<body>
+  <main class="app-card">
+    <header class="app-header">
+      <h1>Universal File Converter &amp; Compressor</h1>
+      <p>Convert PDF ↔ Word (.docx), Images, TXT, MD, CSV, JSON, HTML &amp; compress file size right in your browser.</p>
+    </header>
+
+    <section class="upload-box" id="uploadBox" tabindex="0" role="button" aria-label="Upload files">
+      <p class="upload-title">Click here or drag &amp; drop files</p>
+      <p class="upload-sub">Supported: JPG, PNG, WebP, GIF, BMP, PDF, DOCX, TXT, MD, CSV, JSON, HTML</p>
+      <label for="picker" class="browse-btn">Browse Files</label>
+      <input
+        id="picker"
+        class="sr-file-input"
+        type="file"
+        accept=".jpg,.jpeg,.png,.webp,.jfif,.gif,.bmp,.pdf,.docx,.txt,.md,.csv,.json,.html,.htm"
+        multiple
+      />
+    </section>
+
+    <div id="modeBar" class="mode-bar hidden">
+      <span>Detected Type: <strong id="modeLabel">—</strong></span>
+      <span id="modeHint" class="mode-hint"></span>
+    </div>
+
+    <section class="controls-grid">
+      <div class="field">
+        <label for="formatSelect">Convert To (Output Format)</label>
+        <select id="formatSelect" disabled>
+          <option value="">Upload a file first...</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="resizeSelect">Resize / Scale (Images &amp; PDF)</label>
+        <select id="resizeSelect">
+          <option value="0" selected>Original Size / High</option>
+          <option value="1920">1920 px (Full HD)</option>
+          <option value="1280">1280 px (Balanced)</option>
+          <option value="800">800 px (Small)</option>
+          <option value="600">600 px (Extra Small)</option>
+        </select>
+      </div>
+
+      <div class="field span-2">
+        <div class="slider-head">
+          <label for="qualityRange">Compression Quality</label>
+          <span id="qualityLabel" class="badge">75%</span>
+        </div>
+        <input id="qualityRange" type="range" min="10" max="100" step="1" value="75" />
+        <p id="qualityNote" class="note">Quality komale file size kombe (Images, Compressed PDF, Visual Word, PDF export).</p>
+      </div>
+
+      <div class="field span-2">
+        <label for="customName">Output File Name</label>
+        <input id="customName" type="text" value="converted-file" placeholder="Name without extension" />
+      </div>
+    </section>
+
+    <section id="pdfSettings" class="pdf-box hidden">
+      <div class="field">
+        <label for="pdfPage">Page Size</label>
+        <select id="pdfPage">
+          <option value="a4" selected>A4</option>
+          <option value="letter">Letter</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pdfOrient">Orientation</label>
+        <select id="pdfOrient">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pdfMargin">Margin</label>
+        <select id="pdfMargin">
+          <option value="10" selected>Normal (10mm)</option>
+          <option value="0">None (0mm)</option>
+          <option value="20">Wide (20mm)</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="summaryBanner" class="summary-banner hidden"></div>
+
+    <section class="gallery-wrap">
+      <div class="gallery-head">
+        <h2>Preview</h2>
+        <span id="galleryCount">0 files selected</span>
+      </div>
+      <div id="galleryGrid" class="gallery-grid">
+        <p class="empty-msg">No files uploaded yet.</p>
+      </div>
+    </section>
+
+    <div id="toastMsg" class="toast hidden"></div>
+
+    <footer class="footer-actions">
+      <button id="resetAllBtn" type="button" class="btn btn-muted" disabled>Clear All</button>
+      <button id="actionBtn" type="button" class="btn btn-go" disabled>Convert &amp; Download</button>
+    </footer>
+
+    <p class="footer-note">
+      *Note: Pure browser conversion-e complex Word/PDF table ba exact font layout ektu alada hote pare. Scanned PDF-er jonno "Exact Layout (Pages as Images)" use koro. Old <code>.doc</code>, <code>.pptx</code>, video/audio-r jonno backend server (LibreOffice/FFmpeg) lagbe.
+    </p>
+
+    <div class="copyright">
+      &copy; 2026 Abdullah Al Jabir Khan | Universal File Converter. All rights reserved.
+    </div>
+  </main>
+
+  <div id="renderStage" class="render-stage" aria-hidden="true"></div>
+</body>
+</html>
